@@ -20,6 +20,9 @@ export function resetCatalogDb() {
 /** Any product by id, active or not; the returned object is the live record. */
 export const findProduct = (id: number): Product | undefined => products.find((p) => p.id === id)
 
+/** Every product, active or not, for the admin handlers. */
+export const allProducts = () => products
+
 /** Adjust stock in place (negative to sell). Never goes below zero. */
 export function adjustStock(id: number, delta: number) {
   const p = findProduct(id)

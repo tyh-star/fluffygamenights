@@ -11,8 +11,10 @@ import { RegisterPage } from '../features/auth/pages/RegisterPage'
 import { CartPage } from '../features/cart/pages/CartPage'
 import { CheckoutPage } from '../features/cart/pages/CheckoutPage'
 import { ConfirmationPage } from '../features/cart/pages/ConfirmationPage'
+import { AdminCustomerPage } from '../features/admin/pages/AdminCustomerPage'
+import { AdminOrderPage } from '../features/admin/pages/AdminOrderPage'
+import { AdminPage } from '../features/admin/pages/AdminPage'
 import { AppShell } from './AppShell'
-import { ComingSoon } from './ComingSoon'
 import { NotFoundPage } from './NotFoundPage'
 
 /** Route config, shared by the browser router and the memory router used in tests. */
@@ -56,7 +58,23 @@ export const routes: RouteObject[] = [
         path: 'admin',
         element: (
           <RequireAdmin>
-            <ComingSoon title="Admin" />
+            <AdminPage />
+          </RequireAdmin>
+        ),
+      },
+      {
+        path: 'admin/orders/:id',
+        element: (
+          <RequireAdmin>
+            <AdminOrderPage />
+          </RequireAdmin>
+        ),
+      },
+      {
+        path: 'admin/customers/:id',
+        element: (
+          <RequireAdmin>
+            <AdminCustomerPage />
           </RequireAdmin>
         ),
       },

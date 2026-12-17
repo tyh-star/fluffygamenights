@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../../api/errors'
 import { NotFoundPage } from '../../../app/NotFoundPage'
@@ -19,12 +20,19 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
   )
 }
 
-function OrderView({ order }: { order: Order }) {
+interface OrderViewProps {
+  order: Order
+  backTo?: string
+  /** Extra content under the date, such as the customer on the admin page. */
+  children?: ReactNode
+}
+
+export function OrderView({ order, backTo = '/account?tab=orders', children }: OrderViewProps) {
   const taxPct = (order.taxRateBps / 100).toFixed(order.taxRateBps % 100 === 0 ? 0 : 2)
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-soft">
-        <Link to="/account?tab=orders" className="hover:underline">
+        <Link to={backTo} className="hover:underline">
           ← Back to orders
         </Link>
       </nav>
@@ -35,6 +43,7 @@ function OrderView({ order }: { order: Order }) {
       <p className="text-ink-soft">
         Placed on <time dateTime={order.createdAt}>{formatDate(order.createdAt)}</time>
       </p>
+      {children}
 
       <Card className="overflow-x-auto">
         <table className="w-full text-left">

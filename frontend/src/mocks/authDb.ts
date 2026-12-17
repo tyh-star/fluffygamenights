@@ -180,6 +180,10 @@ export function resetAuthDb() {
   idempotent = new Map()
 }
 
+/** For the admin handlers. */
+export const allUsers = () => users
+export const allOrders = () => orders
+
 export const findUserByEmail = (email: string) =>
   users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase())
 

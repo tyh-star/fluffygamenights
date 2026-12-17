@@ -77,8 +77,9 @@ function DetailsView({ me, onEdit }: { me: Me; onEdit: () => void }) {
   )
 }
 
-function DetailsForm({ me, onDone }: { me: Me; onDone: () => void }) {
-  const updateMe = useUpdateMe()
+type Save = (values: ProfileInput) => Promise<unknown>
+
+function DetailsForm({ me, save, onDone }: { me: Me; save: Save; onDone: () => void }) {
   const [replaceCard, setReplaceCard] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
 
@@ -107,7 +108,7 @@ function DetailsForm({ me, onDone }: { me: Me; onDone: () => void }) {
   async function onSubmit(values: ProfileInput) {
     setFormError(null)
     try {
-      await updateMe.mutateAsync(values)
+      await save(values)
       toast.success('Profile updated')
       onDone()
     } catch (e) {
@@ -176,10 +177,12 @@ function DetailsForm({ me, onDone }: { me: Me; onDone: () => void }) {
   )
 }
 
-export function DetailsTab({ me }: { me: Me }) {
+/** Views and edits a profile. Administrators pass `save` to edit a customer instead of themselves. */
+export function DetailsTab({ me, save }: { me: Me; save?: Save }) {
   const [editing, setEditing] = useState(false)
+  const updateMe = useUpdateMe()
   return editing ? (
-    <DetailsForm me={me} onDone={() => setEditing(false)} />
+    <DetailsForm me={me} save={save ?? updateMe.mutateAsync} onDone={() => setEditing(false)} />
   ) : (
     <DetailsView me={me} onEdit={() => setEditing(true)} />
   )
