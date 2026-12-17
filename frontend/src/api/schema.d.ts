@@ -4,351 +4,1290 @@
  */
 
 export interface paths {
-    "/products": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List and search active products
-         * @description Returns a page of active products. Inactive products are never listed.
-         *     Results are ordered by `sort`; ties are always broken by product `id` ascending so paging is stable.
-         */
-        get: operations["listProducts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/products/bestsellers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Best-selling active products
-         * @description Ordered by units sold, descending. Before any sales exist, falls back to highest `reviewCount`, then `name` ascending.
-         */
-        get: operations["listBestsellers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/products/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get one product */
-        get: operations["getProduct"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List categories
-         * @description `count` is the number of active products in the category.
-         */
-        get: operations["listCategories"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/brands": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List brands
-         * @description `count` is the number of active products for the brand.
-         */
-        get: operations["listBrands"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+  '/products': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List and search active products
+     * @description Returns a page of active products. Inactive products are never listed.
+     *     Results are ordered by `sort`; ties are always broken by product `id` ascending so paging is stable.
+     */
+    get: operations['listProducts']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/products/bestsellers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Best-selling active products
+     * @description Ordered by units sold, descending. Before any sales exist, falls back to highest `reviewCount`, then `name` ascending.
+     */
+    get: operations['listBestsellers']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/products/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get one product */
+    get: operations['getProduct']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/categories': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List categories
+     * @description `count` is the number of active products in the category.
+     */
+    get: operations['listCategories']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/brands': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List brands
+     * @description `count` is the number of active products for the brand.
+     */
+    get: operations['listBrands']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/auth/register': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Create a customer account
+     * @description Creates a CUSTOMER account and signs the user in. If `billingSameAsShipping` is `false`, `billingAddress` is required (otherwise it is ignored and the shipping address is used).
+     *
+     *     If `card` is provided, the server sends the card to the payment service to obtain a token and stores only a `CardSummary` (brand, last 4 digits, expiry) plus the token. The CVV is never stored. A card that cannot be tokenized is rejected with `400 VALIDATION_ERROR` and a detail with field `card.number`.
+     *
+     *     If `guestCartId` is provided (or, when absent, the `X-Cart-Id` header), the guest cart is attached to the new account and returned in `cart`.
+     */
+    post: operations['register']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/auth/login': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Sign in
+     * @description Returns a JWT plus the user's profile and cart. If `guestCartId` is provided (or, when absent, the `X-Cart-Id` header), the guest cart is merged into the user's cart; changes made while merging (quantities reduced to available stock, unavailable lines removed, lines merged) are reported in `adjustments`.
+     *
+     *     Logout is client-side: discard the JWT. There is no server-side logout endpoint.
+     */
+    post: operations['login']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/me': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get the signed-in user's profile */
+    get: operations['getMe']
+    /**
+     * Update the signed-in user's profile
+     * @description Replaces name, addresses and billing preference. If `billingSameAsShipping` is `false`, `billingAddress` is required. `card` omitted or `null` keeps the existing saved card; providing a card replaces it (tokenized as at registration, CVV never stored; an untokenizable card yields `400 VALIDATION_ERROR` with field `card.number`).
+     */
+    put: operations['updateMe']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/me/password': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /**
+     * Change the signed-in user's password
+     * @description A wrong `currentPassword` yields `400 VALIDATION_ERROR` with a detail whose field is `currentPassword`.
+     */
+    put: operations['changePassword']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/me/orders': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List the signed-in user's orders
+     * @description Newest first (`createdAt` descending, ties broken by `id` descending).
+     */
+    get: operations['listMyOrders']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/me/orders/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get one of the signed-in user's orders
+     * @description Returns `404 NOT_FOUND` for an order that does not exist or belongs to someone else.
+     */
+    get: operations['getMyOrder']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/cart': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Get the current cart
+     * @description Signed-in users: the cart belonging to the bearer token (`X-Cart-Id` is ignored). Guests: the cart named by `X-Cart-Id`.
+     *
+     *     Always returned fully re-priced. The cart stores only product id, quantity and bundle group; prices, line totals, discount, tax and total are computed on every read. `taxProvince` is the signed-in user's saved shipping province, or `ON` for guests (and for users without a saved address); `taxEstimateCents = round-half-up(rate(province) * (subtotalCents - discountCents))`; `totalCents = subtotalCents - discountCents + taxEstimateCents`. Shipping is free.
+     *
+     *     Lines with `available: false` (product inactive or out of stock) stay in the response but are excluded from the totals; checkout fails with `409 PRODUCT_UNAVAILABLE` until they are removed.
+     *
+     *     A cart that belongs to a user is never readable by its UUID alone: a guest request naming it gets `404 NOT_FOUND`. An invalid or expired bearer token yields `401 UNAUTHENTICATED`.
+     */
+    get: operations['getCart']
+    put?: never
+    /**
+     * Create an empty guest cart
+     * @description Returns a new guest cart id. The client keeps it (localStorage key `fgn.cartId`) and sends it as the `X-Cart-Id` header on later cart requests, and as `guestCartId` on login/register so the cart is merged into the account. Signed-in users do not need this: their cart is addressed by the bearer token.
+     */
+    post: operations['createCart']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/cart/items': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Add a product to the cart
+     * @description Adds `qty` units of the product. If the cart already has a line for the product that is not part of a bundle, that line's quantity is increased; otherwise a new line is created.
+     *
+     *     Stock is a soft check: if the total requested for the product across all cart lines would exceed its stock, the response is `409 INSUFFICIENT_STOCK` (detail carries `productId`, `requested`, `available`) and the cart is unchanged. An inactive product yields `409 PRODUCT_UNAVAILABLE`; an unknown product, `404 NOT_FOUND`.
+     */
+    post: operations['addCartItem']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/cart/items/{lineId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    /** Remove a line from the cart */
+    delete: operations['removeCartItem']
+    options?: never
+    head?: never
+    /**
+     * Change a line's quantity
+     * @description Sets the line's quantity. Same soft stock check as adding: `409 INSUFFICIENT_STOCK` leaves the cart unchanged. Unknown line: `404 NOT_FOUND`.
+     */
+    patch: operations['updateCartItem']
+    trace?: never
+  }
+  '/checkout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Place an order from the signed-in user's cart
+     * @description Always uses the signed-in user's cart (there is no cart id in the request). Requires authentication.
+     *
+     *     The server re-prices the cart; if the cart's `totalCents` (the same figure `GET /cart` returns, i.e. with the tax estimate for the user's saved province) differs from `expectedTotalCents`, the order is not placed and the response is `409 PRICE_CHANGED` carrying the new `cart` (see `PriceChangedError`). The order itself is taxed for the province of the shipping address actually used (saved or supplied), so its `taxCents` and `totalCents` can differ from the cart estimate when the customer ships to another province; shipping is free. Billing `sameAsShipping` copies the shipping address.
+     *
+     *     Idempotency: send an `Idempotency-Key` header (a UUID, one per attempt). Repeating a key for the same user returns the original order (`201`) without charging or decrementing stock again.
+     *
+     *     Order of checks: validation (400), cart empty (409 CART_EMPTY), unavailable products (409 PRODUCT_UNAVAILABLE), stock (409 INSUFFICIENT_STOCK, details per product with `productId`, `requested`, `available`; nothing is charged), price (409 PRICE_CHANGED), then payment authorization.
+     *
+     *     On success the stock of every product is decremented, the cart is emptied, the order is added to the purchase history (status `PLACED`) and the `Order` is returned. If `saveAsDefault` is true, a supplied shipping address, billing address and card replace the saved ones.
+     *
+     *     **Mock payment rule.** There is no real payment gateway; authorization is decided by a dummy algorithm. The authorization is declined (`402 PAYMENT_DECLINED`, message exactly `Credit Card Authorization Failed.`) when (a) the card number ends in `0002` (e.g. `4000 0000 0000 0002`; applies to a saved card as well as a new one), or (b) it is every 3rd authorization attempt overall (a global counter incremented on each attempt that reaches the payment step: the 3rd, 6th, 9th, ...). A declined attempt changes nothing: no order, stock and cart unchanged. If the payment service cannot be reached the response is `503 PAYMENT_UNAVAILABLE`.
+     */
+    post: operations['checkout']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
-export type webhooks = Record<string, never>;
+export type webhooks = Record<string, never>
 export interface components {
-    schemas: {
-        Product: {
-            /** Format: int64 */
-            id: number;
-            /**
-             * @description Unique stock-keeping code.
-             * @example g001
-             */
-            sku: string;
-            name: string;
-            description: string;
-            /**
-             * @description Category slug.
-             * @example strategy
-             */
-            category: string;
-            /** @description Publisher name. */
-            brand: string;
-            mechanics: string[];
-            /** @description Price in cents. */
-            priceCents: number;
-            stock: number;
-            active: boolean;
-            /** @example /img/g001.webp */
-            imageUrl: string;
-            minPlayers: number;
-            maxPlayers: number;
-            playMinutes: number;
-            minAge: number;
-            complexity: number;
-            moods: string[];
-            /** @enum {string|null} */
-            bundleRole: "MAIN" | "FILLER" | "ACCESSORY" | null;
-            rulesSummary: string;
-            rulesUrl: string | null;
-            lowStockThreshold: number;
-            avgRating: number | null;
-            reviewCount: number;
-        };
-        ProductPage: {
-            items: components["schemas"]["Product"][];
-            /** @description 0-based page index. */
-            page: number;
-            size: number;
-            /** Format: int64 */
-            totalItems: number;
-            totalPages: number;
-        };
-        Category: {
-            slug: string;
-            name: string;
-            count: number;
-        };
-        Brand: {
-            name: string;
-            count: number;
-        };
-        /** @enum {string} */
-        ErrorCode: "VALIDATION_ERROR" | "INVALID_BUNDLE" | "INVALID_CREDENTIALS" | "UNAUTHENTICATED" | "PAYMENT_DECLINED" | "FORBIDDEN" | "NOT_FOUND" | "INSUFFICIENT_STOCK" | "PRICE_CHANGED" | "CART_EMPTY" | "PRODUCT_UNAVAILABLE" | "EMAIL_TAKEN" | "SKU_TAKEN" | "ALREADY_REVIEWED" | "RATE_LIMITED" | "PAYMENT_UNAVAILABLE";
-        ErrorDetail: {
-            field?: string;
-            /** Format: int64 */
-            productId?: number;
-            issue: string;
-            requested?: number;
-            available?: number;
-        };
-        Error: {
-            code: components["schemas"]["ErrorCode"];
-            message: string;
-            details: components["schemas"]["ErrorDetail"][];
-        };
-    };
-    responses: {
-        /** @description Invalid request parameters (`VALIDATION_ERROR`). */
-        ValidationError: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["Error"];
-            };
-        };
-        /** @description Resource not found, or inactive (`NOT_FOUND`). */
-        NotFound: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["Error"];
-            };
-        };
-        /** @description Too many requests (`RATE_LIMITED`). */
-        RateLimited: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["Error"];
-            };
-        };
-        /** @description Unexpected server error. */
-        InternalError: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["Error"];
-            };
-        };
-    };
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+  schemas: {
+    Product: {
+      /** Format: int64 */
+      id: number
+      /**
+       * @description Unique stock-keeping code.
+       * @example g001
+       */
+      sku: string
+      name: string
+      description: string
+      /**
+       * @description Category slug.
+       * @example strategy
+       */
+      category: string
+      /** @description Publisher name. */
+      brand: string
+      mechanics: string[]
+      /** @description Price in cents. */
+      priceCents: number
+      stock: number
+      active: boolean
+      /** @example /img/g001.webp */
+      imageUrl: string
+      minPlayers: number
+      maxPlayers: number
+      playMinutes: number
+      minAge: number
+      complexity: number
+      moods: string[]
+      /** @enum {string|null} */
+      bundleRole: 'MAIN' | 'FILLER' | 'ACCESSORY' | null
+      rulesSummary: string
+      rulesUrl: string | null
+      lowStockThreshold: number
+      avgRating: number | null
+      reviewCount: number
+    }
+    ProductPage: {
+      items: components['schemas']['Product'][]
+      /** @description 0-based page index. */
+      page: number
+      size: number
+      /** Format: int64 */
+      totalItems: number
+      totalPages: number
+    }
+    Category: {
+      slug: string
+      name: string
+      count: number
+    }
+    Brand: {
+      name: string
+      count: number
+    }
+    Address: {
+      /** @example 100 Queen St W */
+      street: string
+      /** @example Toronto */
+      city: string
+      /**
+       * @description Canadian province or territory code.
+       * @enum {string}
+       */
+      province:
+        'AB' | 'BC' | 'MB' | 'NB' | 'NL' | 'NS' | 'NT' | 'NU' | 'ON' | 'PE' | 'QC' | 'SK' | 'YT'
+      /**
+       * @description Canadian postal code; the server normalizes it to `A1A 1A1`.
+       * @example M5H 2N2
+       */
+      postal: string
+      phone?: string | null
+    }
+    CardSummary: {
+      /**
+       * @description Card brand.
+       * @example VISA
+       */
+      brand: string
+      last4: string
+      expMonth: number
+      /**
+       * @description Four-digit year.
+       * @example 2028
+       */
+      expYear: number
+    }
+    /** @description Write-only card details. The server sends them to the payment service in exchange for a token and stores only a `CardSummary` plus that token. The CVV is never stored. */
+    CardInput: {
+      /** @description 13 to 19 digits, no spaces. */
+      number: string
+      expMonth: number
+      /**
+       * @description Four-digit year; must not be in the past.
+       * @example 2028
+       */
+      expYear: number
+      cvv: string
+    }
+    Me: {
+      /** Format: int64 */
+      id: number
+      /** Format: email */
+      email: string
+      firstName: string
+      lastName: string
+      /** @enum {string} */
+      role: 'CUSTOMER' | 'ADMIN'
+      shippingAddress: components['schemas']['Address'] | null
+      /** @description Null when `billingSameAsShipping` is true or none has been saved. */
+      billingAddress: components['schemas']['Address'] | null
+      billingSameAsShipping: boolean
+      card: components['schemas']['CardSummary'] | null
+    }
+    RegisterRequest: {
+      /** Format: email */
+      email: string
+      password: string
+      firstName: string
+      lastName: string
+      shippingAddress: components['schemas']['Address']
+      billingSameAsShipping: boolean
+      /** @description Required when `billingSameAsShipping` is false; ignored otherwise. */
+      billingAddress?: components['schemas']['Address'] | null
+      /** @description Optional card to save. See `CardInput`. */
+      card?: components['schemas']['CardInput'] | null
+      /**
+       * Format: uuid
+       * @description Guest cart (from `X-Cart-Id`) to attach to the new account.
+       */
+      guestCartId?: string | null
+    }
+    LoginRequest: {
+      /** Format: email */
+      email: string
+      password: string
+      /**
+       * Format: uuid
+       * @description Guest cart to merge into the user's cart on login.
+       */
+      guestCartId?: string | null
+    }
+    CartLine: {
+      /** Format: int64 */
+      lineId: number
+      /** Format: int64 */
+      productId: number
+      name: string
+      imageUrl: string
+      unitPriceCents: number
+      qty: number
+      lineTotalCents: number
+      bundleGroupId: string | null
+      stockAvailable: number
+      /** @description False when the product is inactive or out of stock. */
+      available: boolean
+    }
+    CartBundle: {
+      bundleGroupId: string
+      discountCents: number
+    }
+    Cart: {
+      /** Format: uuid */
+      cartId: string
+      lines: components['schemas']['CartLine'][]
+      bundles: components['schemas']['CartBundle'][]
+      subtotalCents: number
+      discountCents: number
+      taxEstimateCents: number
+      taxProvince: string | null
+      totalCents: number
+    }
+    CartAdjustment: {
+      /** Format: int64 */
+      productId: number
+      name: string
+      /** @enum {string} */
+      issue: 'QTY_REDUCED' | 'REMOVED_UNAVAILABLE' | 'MERGED'
+      fromQty: number
+      toQty: number
+    }
+    CartCreated: {
+      /** Format: uuid */
+      cartId: string
+    }
+    AddCartItemRequest: {
+      /** Format: int64 */
+      productId: number
+      qty: number
+    }
+    UpdateCartItemRequest: {
+      qty: number
+    }
+    /** @description Write-only card for a one-off payment (see `CardInput`), plus the cardholder name. The CVV is never stored. */
+    CheckoutCardInput: {
+      /** @description 13 to 19 digits, no spaces. */
+      number: string
+      /** @description Name on the card. */
+      holder: string
+      expMonth: number
+      /**
+       * @description Four-digit year; must not be in the past.
+       * @example 2028
+       */
+      expYear: number
+      cvv: string
+    }
+    /** @description Use the saved shipping address, or supply one for this order. */
+    CheckoutShipping:
+      | {
+          /** @constant */
+          useSaved: true
+        }
+      | {
+          /** @constant */
+          useSaved: false
+          address: components['schemas']['Address']
+        }
+    /** @description Billing address is the shipping address, the saved billing address, or one supplied for this order. */
+    CheckoutBilling:
+      | {
+          /** @constant */
+          sameAsShipping: true
+        }
+      | {
+          /** @constant */
+          useSaved: true
+        }
+      | {
+          address: components['schemas']['Address']
+        }
+    /** @description Use the saved card, or supply one for this order. */
+    CheckoutPayment:
+      | {
+          /** @constant */
+          useSaved: true
+        }
+      | {
+          /** @constant */
+          useSaved: false
+          card: components['schemas']['CheckoutCardInput']
+        }
+    CheckoutRequest: {
+      /** @description The cart `totalCents` the customer last saw. A mismatch with the re-priced total yields `409 PRICE_CHANGED`. */
+      expectedTotalCents: number
+      shipping: components['schemas']['CheckoutShipping']
+      billing: components['schemas']['CheckoutBilling']
+      payment: components['schemas']['CheckoutPayment']
+      /**
+       * @description Save any supplied shipping address, billing address and card as the account defaults.
+       * @default false
+       */
+      saveAsDefault: boolean
+    }
+    /** @description An extension of `Error` returned only with `409 PRICE_CHANGED`; adds the re-priced `cart` so the client can show the new total and ask the customer to confirm again. */
+    PriceChangedError: {
+      /** @enum {string} */
+      code: 'PRICE_CHANGED'
+      message: string
+      details: components['schemas']['ErrorDetail'][]
+      cart: components['schemas']['Cart']
+    }
+    AuthResponse: {
+      /** @description JWT to send as `Authorization: Bearer <token>`. */
+      token: string
+      user: components['schemas']['Me']
+      cart: components['schemas']['Cart']
+      adjustments: components['schemas']['CartAdjustment'][]
+    }
+    UpdateMeRequest: {
+      firstName: string
+      lastName: string
+      shippingAddress: components['schemas']['Address']
+      billingSameAsShipping: boolean
+      /** @description Required when `billingSameAsShipping` is false; ignored otherwise. */
+      billingAddress?: components['schemas']['Address'] | null
+      /** @description Omit or null to keep the existing card; provide to replace it. */
+      card?: components['schemas']['CardInput'] | null
+    }
+    ChangePasswordRequest: {
+      currentPassword: string
+      newPassword: string
+    }
+    /** @description A line of an order, snapshotted at purchase time. */
+    OrderItem: {
+      /** Format: int64 */
+      productId: number
+      skuSnapshot: string
+      nameSnapshot: string
+      unitPriceCents: number
+      qty: number
+      /** @description Bundle discount allocated to this line. */
+      discountCents: number
+      bundleGroupId: string | null
+    }
+    Order: {
+      /** Format: int64 */
+      id: number
+      /** @example FGN-100042 */
+      orderNumber: string
+      /** Format: int64 */
+      userId: number
+      /** @enum {string} */
+      status: 'PLACED' | 'SHIPPED' | 'DELIVERED'
+      /** Format: date-time */
+      createdAt: string
+      shippingAddress: components['schemas']['Address']
+      billingAddress: components['schemas']['Address']
+      cardBrand: string
+      cardLast4: string
+      transactionId: string
+      items: components['schemas']['OrderItem'][]
+      subtotalCents: number
+      discountCents: number
+      /** @description Province whose tax rate applied (shipping province). */
+      taxProvince: string
+      /** @description Tax rate in basis points (1300 = 13%). */
+      taxRateBps: number
+      taxCents: number
+      totalCents: number
+    }
+    OrderSummary: {
+      /** Format: int64 */
+      id: number
+      orderNumber: string
+      /** @enum {string} */
+      status: 'PLACED' | 'SHIPPED' | 'DELIVERED'
+      /** Format: date-time */
+      createdAt: string
+      /** @description Total units across all lines. */
+      itemCount: number
+      totalCents: number
+    }
+    OrderSummaryPage: {
+      items: components['schemas']['OrderSummary'][]
+      /** @description 0-based page index. */
+      page: number
+      size: number
+      /** Format: int64 */
+      totalItems: number
+      totalPages: number
+    }
+    /** @enum {string} */
+    ErrorCode:
+      | 'VALIDATION_ERROR'
+      | 'INVALID_BUNDLE'
+      | 'INVALID_CREDENTIALS'
+      | 'UNAUTHENTICATED'
+      | 'PAYMENT_DECLINED'
+      | 'FORBIDDEN'
+      | 'NOT_FOUND'
+      | 'INSUFFICIENT_STOCK'
+      | 'PRICE_CHANGED'
+      | 'CART_EMPTY'
+      | 'PRODUCT_UNAVAILABLE'
+      | 'EMAIL_TAKEN'
+      | 'SKU_TAKEN'
+      | 'ALREADY_REVIEWED'
+      | 'RATE_LIMITED'
+      | 'PAYMENT_UNAVAILABLE'
+    ErrorDetail: {
+      field?: string
+      /** Format: int64 */
+      productId?: number
+      issue: string
+      requested?: number
+      available?: number
+    }
+    Error: {
+      code: components['schemas']['ErrorCode']
+      message: string
+      details: components['schemas']['ErrorDetail'][]
+    }
+  }
+  responses: {
+    /** @description Invalid request parameters (`VALIDATION_ERROR`). */
+    ValidationError: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+    /** @description Resource not found, or inactive (`NOT_FOUND`). */
+    NotFound: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+    /** @description The change was rejected and the cart is unchanged: `INSUFFICIENT_STOCK` (detail has `productId`, `requested` = total wanted across lines, `available`) or `PRODUCT_UNAVAILABLE`. */
+    CartConflict: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+    /** @description Missing, invalid or expired JWT (`UNAUTHENTICATED`). */
+    Unauthenticated: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+    /** @description Too many requests (`RATE_LIMITED`). */
+    RateLimited: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+    /** @description Unexpected server error. */
+    InternalError: {
+      headers: {
+        [name: string]: unknown
+      }
+      content: {
+        'application/json': components['schemas']['Error']
+      }
+    }
+  }
+  parameters: never
+  requestBodies: never
+  headers: never
+  pathItems: never
 }
-export type $defs = Record<string, never>;
+export type $defs = Record<string, never>
 export interface operations {
-    listProducts: {
-        parameters: {
-            query?: {
-                /** @description Case-insensitive keyword matched against name, description, brand and mechanics. */
-                q?: string;
-                /** @description Category slug. */
-                category?: string;
-                /** @description Brand (publisher) name. */
-                brand?: string;
-                /** @description Mechanic name. */
-                mechanic?: string;
-                sort?: "price_asc" | "price_desc" | "name_asc" | "name_desc";
-                /** @description 0-based page index. */
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description A page of products. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProductPage"];
-                };
-            };
-            400: components["responses"]["ValidationError"];
-            500: components["responses"]["InternalError"];
-        };
-    };
-    listBestsellers: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Bestselling products. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Product"][];
-                };
-            };
-            400: components["responses"]["ValidationError"];
-            500: components["responses"]["InternalError"];
-        };
-    };
-    getProduct: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The product. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Product"];
-                };
-            };
-            400: components["responses"]["ValidationError"];
-            404: components["responses"]["NotFound"];
-            500: components["responses"]["InternalError"];
-        };
-    };
-    listCategories: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description All categories. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Category"][];
-                };
-            };
-            429: components["responses"]["RateLimited"];
-            500: components["responses"]["InternalError"];
-        };
-    };
-    listBrands: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description All brands. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Brand"][];
-                };
-            };
-            429: components["responses"]["RateLimited"];
-            500: components["responses"]["InternalError"];
-        };
-    };
+  listProducts: {
+    parameters: {
+      query?: {
+        /** @description Case-insensitive keyword matched against name, description, brand and mechanics. */
+        q?: string
+        /** @description Category slug. */
+        category?: string
+        /** @description Brand (publisher) name. */
+        brand?: string
+        /** @description Mechanic name. */
+        mechanic?: string
+        sort?: 'price_asc' | 'price_desc' | 'name_asc' | 'name_desc'
+        /** @description 0-based page index. */
+        page?: number
+        size?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of products. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ProductPage']
+        }
+      }
+      400: components['responses']['ValidationError']
+      500: components['responses']['InternalError']
+    }
+  }
+  listBestsellers: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Bestselling products. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Product'][]
+        }
+      }
+      400: components['responses']['ValidationError']
+      500: components['responses']['InternalError']
+    }
+  }
+  getProduct: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The product. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Product']
+        }
+      }
+      400: components['responses']['ValidationError']
+      404: components['responses']['NotFound']
+      500: components['responses']['InternalError']
+    }
+  }
+  listCategories: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description All categories. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Category'][]
+        }
+      }
+      429: components['responses']['RateLimited']
+      500: components['responses']['InternalError']
+    }
+  }
+  listBrands: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description All brands. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Brand'][]
+        }
+      }
+      429: components['responses']['RateLimited']
+      500: components['responses']['InternalError']
+    }
+  }
+  register: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegisterRequest']
+      }
+    }
+    responses: {
+      /** @description Account created. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['AuthResponse']
+        }
+      }
+      400: components['responses']['ValidationError']
+      /** @description An account with that email already exists (`EMAIL_TAKEN`). */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Error']
+        }
+      }
+      429: components['responses']['RateLimited']
+      500: components['responses']['InternalError']
+    }
+  }
+  login: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoginRequest']
+      }
+    }
+    responses: {
+      /** @description Signed in. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['AuthResponse']
+        }
+      }
+      400: components['responses']['ValidationError']
+      /** @description Unknown email or wrong password (`INVALID_CREDENTIALS`). */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Error']
+        }
+      }
+      429: components['responses']['RateLimited']
+      500: components['responses']['InternalError']
+    }
+  }
+  getMe: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The profile. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Me']
+        }
+      }
+      401: components['responses']['Unauthenticated']
+      500: components['responses']['InternalError']
+    }
+  }
+  updateMe: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateMeRequest']
+      }
+    }
+    responses: {
+      /** @description The updated profile. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Me']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      500: components['responses']['InternalError']
+    }
+  }
+  changePassword: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChangePasswordRequest']
+      }
+    }
+    responses: {
+      /** @description Password changed. */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      500: components['responses']['InternalError']
+    }
+  }
+  listMyOrders: {
+    parameters: {
+      query?: {
+        /** @description 0-based page index. */
+        page?: number
+        size?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description A page of order summaries. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['OrderSummaryPage']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      500: components['responses']['InternalError']
+    }
+  }
+  getMyOrder: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The order. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Order']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      404: components['responses']['NotFound']
+      500: components['responses']['InternalError']
+    }
+  }
+  getCart: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The cart. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Cart']
+        }
+      }
+      401: components['responses']['Unauthenticated']
+      404: components['responses']['NotFound']
+      500: components['responses']['InternalError']
+    }
+  }
+  createCart: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The new guest cart id. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CartCreated']
+        }
+      }
+      429: components['responses']['RateLimited']
+      500: components['responses']['InternalError']
+    }
+  }
+  addCartItem: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddCartItemRequest']
+      }
+    }
+    responses: {
+      /** @description The updated cart. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Cart']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      404: components['responses']['NotFound']
+      409: components['responses']['CartConflict']
+      500: components['responses']['InternalError']
+    }
+  }
+  removeCartItem: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        lineId: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description The updated cart. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Cart']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      404: components['responses']['NotFound']
+      500: components['responses']['InternalError']
+    }
+  }
+  updateCartItem: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        lineId: number
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCartItemRequest']
+      }
+    }
+    responses: {
+      /** @description The updated cart. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Cart']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      404: components['responses']['NotFound']
+      409: components['responses']['CartConflict']
+      500: components['responses']['InternalError']
+    }
+  }
+  checkout: {
+    parameters: {
+      query?: never
+      header: {
+        /** @description UUID identifying this attempt. A repeated key returns the same order. */
+        'Idempotency-Key': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckoutRequest']
+      }
+    }
+    responses: {
+      /** @description Order placed. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Order']
+        }
+      }
+      400: components['responses']['ValidationError']
+      401: components['responses']['Unauthenticated']
+      /** @description Card authorization failed (`PAYMENT_DECLINED`, message `Credit Card Authorization Failed.`). Nothing was charged or changed. */
+      402: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Error']
+        }
+      }
+      /** @description The cart cannot be checked out: `CART_EMPTY`, `PRODUCT_UNAVAILABLE`, `INSUFFICIENT_STOCK` (details per product: `productId`, `requested`, `available`) or `PRICE_CHANGED` (body is a `PriceChangedError` including the re-priced `cart`). */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            components['schemas']['Error'] | components['schemas']['PriceChangedError']
+        }
+      }
+      500: components['responses']['InternalError']
+      /** @description The payment service is unavailable (`PAYMENT_UNAVAILABLE`). Nothing was charged; the same request may be retried. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Error']
+        }
+      }
+    }
+  }
 }

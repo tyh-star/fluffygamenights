@@ -8,13 +8,22 @@ export class ApiError extends Error {
   readonly status: number
   readonly code: ApiErrorCode
   readonly details: ErrorDetail[]
+  /** The parsed error body, for codes that carry extra data (e.g. PRICE_CHANGED's `cart`). */
+  readonly body: unknown
 
-  constructor(status: number, code: ApiErrorCode, message: string, details: ErrorDetail[] = []) {
+  constructor(
+    status: number,
+    code: ApiErrorCode,
+    message: string,
+    details: ErrorDetail[] = [],
+    body?: unknown,
+  ) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.details = details
+    this.body = body
   }
 }
 

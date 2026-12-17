@@ -7,8 +7,24 @@ type Category = components['schemas']['Category']
 type Brand = components['schemas']['Brand']
 
 // The fixture file is the shared source of truth with the backend seed.
-// JSON imports widen enums to string, hence the cast.
-const products = fixtures as unknown as Product[]
+// JSON imports widen enums to string, hence the cast. The working copy is mutable
+// (checkout decrements stock) and restored by resetCatalogDb().
+const seedProducts = () => structuredClone(fixtures) as unknown as Product[]
+let products = seedProducts()
+
+/** Restore the fixture data (call from test setup so tests don't leak stock/price changes). */
+export function resetCatalogDb() {
+  products = seedProducts()
+}
+
+/** Any product by id, active or not; the returned object is the live record. */
+export const findProduct = (id: number): Product | undefined => products.find((p) => p.id === id)
+
+/** Adjust stock in place (negative to sell). Never goes below zero. */
+export function adjustStock(id: number, delta: number) {
+  const p = findProduct(id)
+  if (p) p.stock = Math.max(0, p.stock + delta)
+}
 
 export const CATEGORY_NAMES: Record<string, string> = {
   classics: 'Classics',

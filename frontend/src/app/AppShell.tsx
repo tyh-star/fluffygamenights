@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { Toaster } from 'sonner'
+import { AuthProvider } from '../features/auth/AuthContext'
+import { useAuth } from '../features/auth/useAuth'
+import { cartQty, useCart } from '../features/cart/api'
+import { useRememberCatalogLocation } from '../features/cart/lastCatalog'
 import { useDebouncedValue } from '../lib/useDebouncedValue'
-import { cx } from '../ui'
+import { cx, Skeleton } from '../ui'
 
 function Logo() {
   return (
@@ -92,7 +96,79 @@ function SearchForm({ className }: { className?: string }) {
 const navLink = ({ isActive }: { isActive: boolean }) =>
   cx('rounded-lg px-3 py-2 font-medium hover:bg-cream-dark', isActive && 'text-primary underline')
 
+function AccountNav() {
+  const { user, isAdmin, isLoading, logout } = useAuth()
+  if (isLoading) return <Skeleton className="h-8 w-24" />
+  if (!user) {
+    return (
+      <NavLink to="/login" className={navLink}>
+        Sign in
+      </NavLink>
+    )
+  }
+  return (
+    <>
+      <span className="hidden px-2 font-semibold sm:inline">Hi, {user.firstName}</span>
+      <NavLink to="/account" end className={navLink}>
+        Account
+      </NavLink>
+      {isAdmin && (
+        <NavLink to="/admin" className={navLink}>
+          Admin
+        </NavLink>
+      )}
+      <button
+        type="button"
+        onClick={logout}
+        className="rounded-lg px-3 py-2 font-medium hover:bg-cream-dark"
+      >
+        Sign out
+      </button>
+    </>
+  )
+}
+
 export function AppShell() {
+  return (
+    <AuthProvider>
+      <Shell />
+    </AuthProvider>
+  )
+}
+
+function CartLink() {
+  const { data } = useCart()
+  const count = cartQty(data)
+  return (
+    <Link
+      to="/cart"
+      aria-label={`Cart, ${count} items`}
+      className="relative rounded-lg p-2 hover:bg-cream-dark"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h2l2.4 11h10.2L20 7H6.2" />
+        <circle cx="9" cy="19.5" r="1.3" />
+        <circle cx="17" cy="19.5" r="1.3" />
+      </svg>
+      <span
+        aria-hidden
+        className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-white"
+      >
+        {count}
+      </span>
+    </Link>
+  )
+}
+
+function Shell() {
+  useRememberCatalogLocation()
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -110,38 +186,8 @@ export function AppShell() {
             <NavLink to="/catalog" className={navLink}>
               Catalog
             </NavLink>
-            <Link
-              to="/cart"
-              aria-label="Cart, 0 items"
-              className="relative rounded-lg p-2 hover:bg-cream-dark"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 4h2l2.4 11h10.2L20 7H6.2"
-                />
-                <circle cx="9" cy="19.5" r="1.3" />
-                <circle cx="17" cy="19.5" r="1.3" />
-              </svg>
-              {/* TODO: wire to real cart count */}
-              <span
-                aria-hidden
-                className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-white"
-              >
-                0
-              </span>
-            </Link>
-            <NavLink to="/login" className={navLink}>
-              Sign in
-            </NavLink>
+            <CartLink />
+            <AccountNav />
           </nav>
         </div>
       </header>
